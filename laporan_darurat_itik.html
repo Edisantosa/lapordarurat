@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚨 Laporan Darurat Itik — Siti Hawa Lari Kalsel</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red:      #c0392b;
+    --red-dark: #922b21;
+    --red-soft: #fdedec;
+    --red-mid:  #f1948a;
+    --ink:      #1a1a1a;
+    --ink-soft: #555;
+    --ink-faint:#999;
+    --line:     #e5e5e5;
+    --bg:       #fafaf8;
+    --white:    #ffffff;
+    --green:    #1e8449;
+    --radius:   10px;
+    --shadow:   0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 100%);
+    color: #fff;
+    padding: 28px 24px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 20px,
+      rgba(255,255,255,0.03) 20px, rgba(255,255,255,0.03) 40px
+    );
+    pointer-events: none;
+  }
+  .header-icon {
+    font-size: 40px; line-height: 1;
+    margin-bottom: 10px;
+    display: block;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.08); }
+  }
+  .header h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px; font-weight: 400;
+    letter-spacing: 0.01em;
+    margin-bottom: 4px;
+  }
+  .header p {
+    font-size: 12px; opacity: 0.82;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+
+  /* ── Warning banner ── */
+  .warning {
+    background: #fff3cd; border-left: 4px solid #e6a817;
+    padding: 12px 16px; font-size: 12px; line-height: 1.6;
+    color: #7d5a00;
+  }
+  .warning strong { font-weight: 700; }
+
+  /* ── Container ── */
+  .container {
+    max-width: 520px; margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+
+  /* ── Section title ── */
+  .section-title {
+    font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--red); margin: 24px 0 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--line);
+  }
+
+  /* ── Field ── */
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ink-soft); margin-bottom: 6px;
+  }
+  .req { color: var(--red); }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%; padding: 11px 13px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--ink);
+    background: var(--white);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    appearance: none; -webkit-appearance: none;
+  }
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 13px center;
+    padding-right: 36px;
+  }
+  .field textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(192,57,43,0.1);
+  }
+  .field input::placeholder,
+  .field textarea::placeholder { color: var(--ink-faint); }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 400px) { .field-row { grid-template-columns: 1fr; } }
+
+  /* ── Character counter ── */
+  .char-info { font-size: 11px; color: var(--ink-faint); text-align: right; margin-top: 4px; }
+
+  /* ── Error message ── */
+  .error-box {
+    background: var(--red-soft); border: 1px solid var(--red-mid);
+    border-radius: var(--radius); padding: 12px 14px;
+    font-size: 13px; color: var(--red-dark); font-weight: 600;
+    margin-bottom: 16px; display: none;
+  }
+  .error-box.show { display: block; }
+
+  /* ── Submit button ── */
+  .btn-submit {
+    width: 100%; padding: 15px;
+    background: linear-gradient(135deg, var(--red-dark), var(--red));
+    color: #fff; border: none; border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 700;
+    cursor: pointer; letter-spacing: 0.02em;
+    transition: opacity 0.15s, transform 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 4px 16px rgba(192,57,43,0.35);
+    margin-top: 8px;
+  }
+  .btn-submit:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+  .btn-submit:active:not(:disabled) { transform: translateY(0); }
+  .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* ── Success state ── */
+  .success-screen {
+    display: none; text-align: center;
+    padding: 48px 24px;
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+  .success-screen.show { display: block; }
+  .success-icon {
+    font-size: 56px; margin-bottom: 16px; display: block;
+    animation: bounceIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes bounceIn { from { transform:scale(0.5); opacity:0; } to { transform:scale(1); opacity:1; } }
+  .success-screen h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 26px; font-weight: 400;
+    color: var(--green); margin-bottom: 10px;
+  }
+  .success-screen p {
+    font-size: 14px; color: var(--ink-soft); line-height: 1.7;
+    margin-bottom: 6px;
+  }
+  .success-ref {
+    font-family: 'DM Sans', monospace;
+    font-size: 12px; font-weight: 700;
+    color: var(--ink-faint); letter-spacing: 0.1em;
+    margin-top: 16px; padding: 8px 16px;
+    background: var(--line); border-radius: 6px;
+    display: inline-block;
+  }
+  .btn-ulang {
+    margin-top: 24px; padding: 11px 28px;
+    border: 1.5px solid var(--line); border-radius: var(--radius);
+    background: transparent; color: var(--ink);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: border-color 0.15s;
+  }
+  .btn-ulang:hover { border-color: var(--ink-soft); }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center; padding: 16px;
+    font-size: 11px; color: var(--ink-faint);
+    border-top: 1px solid var(--line);
+    margin-top: 8px;
+  }
+
+  /* ── Loading spinner ── */
+  .spinner {
+    width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: #fff; border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <span class="header-icon">🚨</span>
+  <h1>Laporan Darurat Itik</h1>
+  <p>Siti Hawa Lari — Kalimantan Selatan</p>
+</div>
+
+<div class="warning">
+  <strong>⚠ Perhatian:</strong> Form ini khusus untuk <strong>kejadian darurat</strong> seperti wabah penyakit, kematian massal, atau bencana yang berdampak pada populasi itik. Laporan akan langsung diteruskan ke petugas terkait.
+</div>
+
+<!-- Form -->
+<div class="container" id="formWrap">
+  <div class="error-box" id="errBox"></div>
+
+  <div class="section-title">Informasi Kejadian</div>
+
+  <div class="field">
+    <label>Jenis Kejadian <span class="req">*</span></label>
+    <select id="fJenis">
+      <option value="">— Pilih Jenis Kejadian —</option>
+      <option value="Wabah Penyakit">🦠 Wabah Penyakit</option>
+      <option value="Kematian Massal">💀 Kematian Massal</option>
+      <option value="Banjir / Bencana Alam">🌊 Banjir / Bencana Alam</option>
+      <option value="Keracunan Pakan">☠️ Keracunan Pakan</option>
+      <option value="Serangan Predator">🐊 Serangan Predator</option>
+      <option value="Lainnya">📋 Lainnya</option>
+    </select>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label>Kabupaten / Kota <span class="req">*</span></label>
+      <select id="fKab">
+        <option value="">— Pilih —</option>
+        <option>Balangan</option>
+        <option>Banjar</option>
+        <option>Barito Kuala</option>
+        <option>Hulu Sungai Selatan</option>
+        <option>Hulu Sungai Tengah</option>
+        <option>Hulu Sungai Utara</option>
+        <option>Kota Banjarbaru</option>
+        <option>Kota Banjarmasin</option>
+        <option>Kotabaru</option>
+        <option>Tabalong</option>
+        <option>Tanah Bumbu</option>
+        <option>Tanah Laut</option>
+        <option>Tapin</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Nama Klaster / Kelompok</label>
+      <input type="text" id="fKlaster" placeholder="Nama klaster (opsional)">
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Lokasi Kejadian <span class="req">*</span></label>
+    <input type="text" id="fLokasi" placeholder="Desa, Kecamatan, Kabupaten">
+  </div>
+
+  <div class="field">
+    <label>Jumlah Itik Terdampak <span class="req">*</span></label>
+    <input type="number" id="fJumlah" placeholder="Perkiraan jumlah ekor" min="1">
+  </div>
+
+  <div class="field">
+    <label>Keterangan Lengkap <span class="req">*</span></label>
+    <textarea id="fKeterangan" maxlength="1000"
+      placeholder="Jelaskan situasi, gejala yang terlihat, kronologi kejadian, dan tindakan yang sudah dilakukan..."></textarea>
+    <div class="char-info"><span id="charCount">0</span> / 1000 karakter</div>
+  </div>
+
+  <div class="section-title">Data Pelapor</div>
+
+  <div class="field-row">
+    <div class="field">
+      <label>Nama Pelapor <span class="req">*</span></label>
+      <input type="text" id="fNama" placeholder="Nama lengkap" autocomplete="name">
+    </div>
+    <div class="field">
+      <label>No. HP / WhatsApp <span class="req">*</span></label>
+      <input type="tel" id="fHP" placeholder="08xxxxxxxxxx" autocomplete="tel">
+    </div>
+  </div>
+
+  <button class="btn-submit" id="btnKirim" onclick="kirimLaporan()">
+    <span id="btnLabel">🚨 Kirim Laporan Darurat</span>
+  </button>
+</div>
+
+<!-- Sukses -->
+<div class="success-screen" id="successScreen">
+  <span class="success-icon">✅</span>
+  <h2>Laporan Terkirim!</h2>
+  <p>Laporan darurat Anda telah diterima dan sedang<br>diteruskan kepada petugas terkait.</p>
+  <p style="font-size:13px;color:#999;margin-top:4px">Petugas akan menghubungi Anda secepatnya.</p>
+  <div class="success-ref" id="refCode"></div>
+  <br>
+  <button class="btn-ulang" onclick="resetForm()">Buat Laporan Baru</button>
+</div>
+
+<div class="footer">
+  Siti Hawa Lari — Sistem Informasi Ternak Itik Kalimantan Selatan
+</div>
+
+<script>
+// ── Konfigurasi ──────────────────────────────────────────────────
+// ⬇️ GANTI DENGAN URL WEBHOOK N8N ANDA
+const WEBHOOK_URL = 'https://n8n-ewb784nwn39b.jkt6.sumopod.my.id/webhook/10026b02-b0bc-4386-bdac-f0f7efa31da1';
+
+// ── Character counter ────────────────────────────────────────────
+document.getElementById('fKeterangan').addEventListener('input', function() {
+  document.getElementById('charCount').textContent = this.value.length;
+});
+
+// ── Validasi & Kirim ─────────────────────────────────────────────
+async function kirimLaporan() {
+  const errBox = document.getElementById('errBox');
+  errBox.classList.remove('show');
+
+  const jenis   = document.getElementById('fJenis').value.trim();
+  const kab     = document.getElementById('fKab').value.trim();
+  const klaster = document.getElementById('fKlaster').value.trim();
+  const lokasi  = document.getElementById('fLokasi').value.trim();
+  const jumlah  = document.getElementById('fJumlah').value.trim();
+  const ket     = document.getElementById('fKeterangan').value.trim();
+  const nama    = document.getElementById('fNama').value.trim();
+  const hp      = document.getElementById('fHP').value.trim();
+
+  // Validasi
+  const validasi = [
+    [!jenis,  'Jenis kejadian wajib dipilih'],
+    [!kab,    'Kabupaten / Kota wajib dipilih'],
+    [!lokasi, 'Lokasi kejadian wajib diisi'],
+    [!jumlah || Number(jumlah) < 1, 'Jumlah itik terdampak wajib diisi (minimal 1)'],
+    [!ket,    'Keterangan lengkap wajib diisi'],
+    [ket.length < 20, 'Keterangan minimal 20 karakter'],
+    [!nama,   'Nama pelapor wajib diisi'],
+    [!hp,     'Nomor HP / WhatsApp wajib diisi'],
+    [!/^0[0-9]{8,12}$/.test(hp.replace(/\s|-/g,'')), 'Format nomor HP tidak valid (contoh: 08123456789)'],
+  ];
+
+  for (const [cond, msg] of validasi) {
+    if (cond) {
+      errBox.textContent = '⚠ ' + msg;
+      errBox.classList.add('show');
+      errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+  }
+
+  // Tampilkan loading
+  const btn = document.getElementById('btnKirim');
+  const lbl = document.getElementById('btnLabel');
+  btn.disabled = true;
+  lbl.innerHTML = '<div class="spinner"></div> Mengirim laporan...';
+
+  const waktu = new Date().toLocaleString('id-ID', {
+    weekday: 'long', year: 'numeric', month: 'long',
+    day: 'numeric', hour: '2-digit', minute: '2-digit',
+    timeZoneName: 'short'
+  });
+
+  // Buat kode referensi unik
+  const ref = 'SHL-' + Date.now().toString(36).toUpperCase();
+
+  const payload = {
+    jenis,
+    lokasi         : lokasi + ', ' + kab,
+    jumlah_terdampak: jumlah + ' ekor',
+    klaster        : klaster || '-',
+    keterangan     : ket,
+    nama_pelapor   : nama,
+    no_hp          : hp,
+    waktu,
+    sumber         : 'Form Darurat — Siti Hawa Lari Kalsel',
+    ref_laporan    : ref
+  };
+
+  try {
+    const res = await fetch(WEBHOOK_URL, {
+      method  : 'POST',
+      headers : { 'Content-Type': 'application/json' },
+      body    : JSON.stringify(payload)
+    });
+
+    if (!res.ok) throw new Error('Server error: ' + res.status);
+
+    // Sukses
+    document.getElementById('refCode').textContent = 'Kode Laporan: ' + ref;
+    document.getElementById('formWrap').style.display = 'none';
+    document.getElementById('successScreen').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  } catch (e) {
+    errBox.textContent = '✗ Gagal mengirim laporan. Periksa koneksi internet Anda dan coba lagi. (' + e.message + ')';
+    errBox.classList.add('show');
+    btn.disabled = false;
+    lbl.textContent = '🚨 Kirim Laporan Darurat';
+  }
+}
+
+// ── Reset form ───────────────────────────────────────────────────
+function resetForm() {
+  ['fJenis','fKab','fKlaster','fLokasi','fJumlah','fKeterangan','fNama','fHP']
+    .forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('charCount').textContent = '0';
+  document.getElementById('errBox').classList.remove('show');
+  document.getElementById('btnKirim').disabled = false;
+  document.getElementById('btnLabel').textContent = '🚨 Kirim Laporan Darurat';
+  document.getElementById('successScreen').classList.remove('show');
+  document.getElementById('formWrap').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Enter di input → pindah ke field berikutnya ──────────────────
+document.querySelectorAll('input, select').forEach((el, i, arr) => {
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); arr[i+1]?.focus(); }
+  });
+});
+</script>
+</body>
+</html>
